@@ -1,0 +1,15 @@
+.guides-section{padding:32px 0}
+.guides-container{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+.guide-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,0.08);transition:transform .25s}
+.guide-card:hover{transform:translateY(-6px)}
+.guide-card img{width:100%;height:140px;object-fit:cover}
+.guide-content{padding:14px}
+.levels{display:flex;gap:8px;margin-top:10px}
+.levels button{padding:6px 12px;border-radius:999px;border:none;background:var(--color-coffee);color:var(--color-tan);font-weight:600;cursor:pointer}
+.guide-actions{display:flex;gap:10px;margin-top:12px}
+.guide-actions .btn{padding:8px 14px}
+
+/* Modal specific for guides */
+.guide-step{padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.05)}
+.guide-progress{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0}
+.guide-progress > span{display:block;height:100%;background:var(--color-slate);width:0%;transition:width .4s ease}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mapa - Maravillas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #map { height: 76vh; border-radius: 12px; margin: 24px; }
+  </style>
+</head>
+<body>
+  <header class="navbar" role="banner">
+    <div class="logo"></div>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">☰<span class="sr-only">Abrir menú</span></button>
+    <nav role="navigation" aria-label="Main navigation">
+      <ul class="nav-list" id="main-nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="mapa.html" class="active">Mapa</a></li>
+        <li><a href="index.html#maravillas">Maravillas</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="guias.html">Guías de Estudio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Ubicaciones de las Antiguas Maravillas</h1>
+    <div id="map" role="application" aria-label="Mapa de las maravillas"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <h3>Maravillas del Mundo Antiguo</h3>
+          <p class="muted">Recursos interactivos sobre las 7 maravillas del mundo antiguo.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="guias.html">Guías de estudio</a></li>
+            <li><a href="blog.html">Artículos y blog</a></li>
+            <li><a href="mapa.html">Mapa interactivo</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Explora</h4>
+          <ul>
+            <li><a href="index.html#maravillas">Maravillas destacadas</a></li>
+            <li><a href="maravilla.html?name=giza">Pirámides de Giza</a></li>
+            <li><a href="maravilla.html?name=babilonia">Jardines de Babilonia</a></li>
+          </ul>
+        </div>
+        <div class="footer-column footer-contact">
+          <h4>Contacto</h4>
+          <p>Email: info@ancientwonders.example</p>
+          <p>Proyecto educativo sin fines de lucro.</p>
+          <div class="footer-socials" aria-label="Redes sociales (simuladas)">
+            <span>F</span>
+            <span>T</span>
+            <span>I</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <nav class="footer-links" aria-label="Enlaces legales">
+          <a href="#">Política de privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Créditos</a>
+        </nav>
+        <div class="footer-lang">
+          <span class="footer-lang-label">Idioma:</span>
+          <div id="google_translate_element"></div>
+        </div>
+        <small>© 2025 Ancient Wonders. Material para fines educativos.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+  <script>
+    function googleTranslateElementInit(){
+      new google.translate.TranslateElement({
+        pageLanguage: 'es',
+        includedLanguages: 'es,en,pt',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script>
+    // Intercept popup "Ver detalles" links created by map.js and redirect
+    // them to the main page section #maravillas. We don't modify map.js.
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (href.startsWith('maravilla.html?name=')) {
+        e.preventDefault();
+        // Navigate to the index page and its maravillas section
+        window.location.href = 'index.html#maravillas';
+      }
+    });
+  </script>
+</body>
+</html>

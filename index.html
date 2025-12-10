@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>7 Maravillas del Mundo Antiguo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="navbar" role="banner">
+    <div class="logo"></div>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">☰<span class="sr-only">Abrir menú</span></button>
+    <nav role="navigation" aria-label="Main navigation">
+      <ul class="nav-list" id="main-nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="mapa.html">Mapa</a></li>
+        <li><a href="#maravillas">Maravillas</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="guias.html">Guías de Estudio</a></li>
+        <li><a href="#" id="navLoginBtn">Login</a></li>
+        <li><a href="#" id="navRegisterBtn">Registro</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-overlay">
+        <h1>Explora las 7 Maravillas del Mundo Antiguo</h1>
+        <p class="subtitle">Una experiencia interactiva, dinámica e innovadora.</p>
+        <div class="hero-ctas">
+          <a class="btn primary" href="#maravillas">Explorar ahora</a>
+          <a class="btn ghost" href="mapa.html">Ver mapa</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <button type="button" class="hero-arrow hero-arrow-left" aria-label="Anterior">&#10094;</button>
+        <img id="heroBanner" data-src="assets/images/baner.jpg" alt="Imagen hero - Maravillas" class="hero-banner lazy" />
+        <button type="button" class="hero-arrow hero-arrow-right" aria-label="Siguiente">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- INTRODUCCIÓN A LAS MARAVILLAS -->
+    <section id="introduccion-maravillas" class="intro-section">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-text">
+            <h2>¿Qué son las Maravillas del Mundo Antiguo?</h2>
+            <p class="muted">Las 7 Maravillas del Mundo Antiguo son monumentos y obras arquitectónicas destacadas por su historia, ingeniería y belleza. En este sitio encontrarás información, imágenes, guías y mapas interactivos que te ayudarán a conocer su contexto histórico y curiosidades.</p>
+            <p class="muted">Explora cada maravilla para ver su historia, galería y recursos educativos.</p>
+          </div>
+          <div class="intro-image">
+            <img src="assets/images/acerca.avif" alt="Collage representativo de las maravillas" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARAVILLAS -->
+    <section id="maravillas" class="cards-section" aria-labelledby="maravillas-title">
+      <div class="container">
+        <h2 id="maravillas-title">Maravillas Destacadas</h2>
+        <p class="muted">Explora la historia, imágenes y recursos interactivos de cada maravilla.</p>
+        <div class="cards-container" id="cardsContainer" aria-live="polite">
+          <!-- JS generará las tarjetas -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG PREVIEW -->
+    <section class="blog-preview">
+      <div class="container">
+        <h2>Últimos Blogs</h2>
+        <div class="blog-cards" id="blogContainer">
+          <!-- JS generará tarjetas de blog -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <h3>Maravillas del Munndo Antiguo</h3>
+          <p class="muted">Recursos interactivos sobre las 7 maravillas del mundo antiguo.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="guias.html">Guías de estudio</a></li>
+            <li><a href="blog.html">Artículos y blog</a></li>
+            <li><a href="mapa.html">Mapa interactivo</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Explora</h4>
+          <ul>
+            <li><a href="#maravillas">Maravillas destacadas</a></li>
+            <li><a href="maravilla.html?name=giza">Pirámides de Giza</a></li>
+            <li><a href="maravilla.html?name=babilonia">Jardines de Babilonia</a></li>
+          </ul>
+        </div>
+        <div class="footer-column footer-contact">
+          <h4>Contacto</h4>
+          <p>Email: las7maravillas@gmail.com</p>
+          <p>Proyecto educativo sin fines de lucro.</p>
+          <div class="footer-socials" aria-label="Redes sociales (simuladas)">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <nav class="footer-links" aria-label="Enlaces legales">
+          <a href="#">Política de privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Créditos</a>
+        </nav>
+        <div class="footer-lang">
+          <span class="footer-lang-label">Idioma:</span>
+          <div id="google_translate_element"></div>
+        </div>
+        <small>© 2025 Las 7 Maravillas del Mundo Antiguo. Material educativo.
+        </small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal para 'Ver más' en index -->
+  <div id="cardModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content" role="document">
+      <button class="modal-close" id="closeCardModal" aria-label="Cerrar">✕</button>
+      <div id="cardModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modales de Login y Registro -->
+  <div id="loginModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content" role="document">
+      <button class="modal-close" id="closeLoginModal" aria-label="Cerrar">✕</button>
+      <div class="modal-detail" style="width:100%;max-width:420px;margin:0 auto;">
+        <h2>Iniciar sesión</h2>
+        <form id="loginFormModal">
+          <label for="loginEmail">Correo electrónico</label>
+          <input type="email" id="loginEmail" name="email" required>
+
+          <label for="loginPassword">Contraseña</label>
+          <input type="password" id="loginPassword" name="password" required>
+
+          <button type="submit" class="btn primary" style="margin-top:1rem;">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="registerModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content" role="document">
+      <button class="modal-close" id="closeRegisterModal" aria-label="Cerrar">✕</button>
+      <div class="modal-detail" style="width:100%;max-width:420px;margin:0 auto;">
+        <h2>Crear cuenta</h2>
+        <form id="registerFormModal">
+          <label for="registerNombre">Nombre</label>
+          <input type="text" id="registerNombre" name="nombre" placeholder="Tu nombre (opcional)">
+
+          <label for="registerEmail">Correo electrónico</label>
+          <input type="email" id="registerEmail" name="email" required>
+
+          <label for="registerPassword">Contraseña</label>
+          <input type="password" id="registerPassword" name="password" required>
+
+          <button type="submit" class="btn primary" style="margin-top:1rem;">Registrarme</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    function googleTranslateElementInit(){
+      new google.translate.TranslateElement({
+        pageLanguage: 'es',
+        includedLanguages: 'es,en,pt',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <!-- Supabase auth (para modales de login/registro) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Manejo simple de modales de login y registro usando los estilos existentes de .modal
+    document.addEventListener('DOMContentLoaded', function () {
+      const loginModal = document.getElementById('loginModal');
+      const registerModal = document.getElementById('registerModal');
+      const navLoginBtn = document.getElementById('navLoginBtn');
+      const navRegisterBtn = document.getElementById('navRegisterBtn');
+      const closeLoginBtn = document.getElementById('closeLoginModal');
+      const closeRegisterBtn = document.getElementById('closeRegisterModal');
+
+      function openModal(modal) {
+        if (!modal) return;
+        modal.setAttribute('aria-hidden', 'false');
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.setAttribute('aria-hidden', 'true');
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      if (navLoginBtn && loginModal) {
+        navLoginBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal(loginModal);
+        });
+      }
+
+      if (navRegisterBtn && registerModal) {
+        navRegisterBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal(registerModal);
+        });
+      }
+
+      if (closeLoginBtn && loginModal) {
+        closeLoginBtn.addEventListener('click', function () { closeModal(loginModal); });
+      }
+
+      if (closeRegisterBtn && registerModal) {
+        closeRegisterBtn.addEventListener('click', function () { closeModal(registerModal); });
+      }
+
+      // Cerrar al hacer clic fuera del contenido
+      [loginModal, registerModal].forEach(function (modal) {
+        if (!modal) return;
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal(modal);
+        });
+      });
+
+      // Vincular formularios de los modales con handlers de auth.js
+      const loginFormModal = document.getElementById('loginFormModal');
+      const registerFormModal = document.getElementById('registerFormModal');
+      if (loginFormModal && typeof handleLogin === 'function') {
+        loginFormModal.addEventListener('submit', handleLogin);
+      }
+      if (registerFormModal && typeof handleRegister === 'function') {
+        registerFormModal.addEventListener('submit', handleRegister);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* Large tablets / small desktops */
+@media (max-width:1200px){
+  .container{padding:20px}
+  .hero h1{font-size:2.6rem}
+  .hero-banner{height:360px}
+  .cards-container, .blog-cards, .guides-container, .guides-simple-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width:1000px){
+  .hero-overlay{padding:48px}
+  .hero h1{font-size:2.3rem}
+  .hero-banner{height:320px}
+  .cards-container, .blog-cards, .guides-container, .guides-simple-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width:900px){
+  .hero-overlay{padding:36px}
+  .hero h1{font-size:2rem}
+  .hero-banner{height:300px}
+}
+
+/* Medium / small tablets */
+@media (max-width:700px){
+  .nav-toggle{display:inline-block}
+  .nav-list{display:none}
+  .hero{flex-direction:column;gap:12px;padding:20px;border-bottom-left-radius:40px;border-bottom-right-radius:40px}
+  .hero-overlay{padding:22px}
+  .hero h1{font-size:1.7rem}
+  .hero-banner{height:240px}
+  .cards-container, .blog-cards, .guides-container, .guides-simple-grid{grid-template-columns:1fr 1fr}
+  .container{padding:18px}
+}
+
+/* Mobile phones */
+@media (max-width:640px){
+  .nav-toggle{display:inline-block}
+  .nav-list{display:none}
+  .navbar.nav-open .nav-list{display:flex;flex-direction:column}
+  .hero{flex-direction:column;gap:12px;padding:18px;border-bottom-left-radius:32px;border-bottom-right-radius:32px}
+  .hero-overlay{padding:18px 16px}
+  .hero h1{font-size:1.45rem}
+  .subtitle{font-size:0.98rem}
+  .hero-banner{height:180px;border-radius:12px}
+  .hero-ctas{flex-direction:column;gap:10px}
+  .btn{padding:12px 14px;font-size:0.98rem}
+  .cards-container, .blog-cards, .guides-container, .guides-simple-grid{grid-template-columns:1fr}
+  .container{padding:14px}
+  .gallery img{width:calc(50% - 6px)}
+  .timeline-item{min-width:unset}
+  /* Modal becomes near full-screen */
+  .modal-content{max-width:96vw;max-height:88vh;border-radius:10px;padding:16px}
+  .modal-close{right:10px;top:8px;font-size:20px}
+}
+
+/* Very small phones */
+@media (max-width:420px){
+  .hero h1{font-size:1.25rem}
+  .subtitle{font-size:0.9rem}
+  .hero-banner{height:140px}
+  .btn{padding:10px 12px}
+}
